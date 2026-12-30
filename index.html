@@ -1,1 +1,439 @@
-﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>HARSH HUB v3.0</title><style>* {  margin: 0;  padding: 0;  box-sizing: border-box;  scroll-behavior: smooth;}body {  background: #090711;  color: white;  font-family: Arial, sans-serif;  overflow-x: hidden;}/* NAVBAR */nav {  position: sticky;  top: 0;  z-index: 100;  background: #100d1c;  padding: 15px 6%;  display: flex;  justify-content: space-between;  align-items: center;  flex-wrap: wrap;  gap: 12px;}.logo {  display: flex;  align-items: center;  gap: 12px;  color: #c084fc;  font-size: 22px;  font-weight: bold;}.h-logo {  width: 43px;  height: 43px;  display: grid;  place-items: center;  border: 2px solid #c084fc;  border-radius: 12px;  font-size: 25px;  animation: glow 2s infinite alternate;}@keyframes glow {  from { box-shadow: 0 0 5px #9b4dff; }  to { box-shadow: 0 0 25px #b36bff; }}nav a {  color: white;  text-decoration: none;  margin: 6px;  font-size: 14px;}nav a:hover {  color: #c084fc;}/* HERO */.hero {  min-height: 88vh;  display: flex;  flex-direction: column;  justify-content: center;  align-items: center;  text-align: center;  padding: 30px 15px;  background: radial-gradient(circle, #32145b, #090711 75%);}.hero h1 {  font-size: clamp(35px, 9vw, 65px);  line-height: 1.2;  margin-bottom: 20px;}.purple {  color: #b36bff;}.hero p {  color: #c5bbd4;  margin: 20px 0 30px;}.btn {  display: inline-block;  background: #9b4dff;  color: white;  padding: 14px 25px;  border-radius: 12px;  text-decoration: none;  border: none;  cursor: pointer;  transition: 0.3s;}.btn:hover {  background: #7826dc;  transform: translateY(-4px);}/* SECTIONS */section {  padding: 70px 18px;  text-align: center;  scroll-margin-top: 75px;}h2 {  color: #b36bff;  font-size: 32px;  margin-bottom: 25px;}/* ABOUT */.profile, .project, .contact {  background: #211633;  border: 1px solid #392050;  padding: 28px;  border-radius: 20px;  max-width: 500px;  margin: 22px auto;  line-height: 1.8;  transition: 0.4s;}.profile:hover, .project:hover, .contact:hover {  border-color: #b36bff;  box-shadow: 0 0 18px #392050;  transform: translateY(-5px);}.skills {  display: flex;  justify-content: center;  flex-wrap: wrap;  gap: 12px;  margin: 20px 0;}.skill {  background: #392050;  color: #dfc2ff;  padding: 10px 18px;  border-radius: 25px;}/* PROJECTS */.project {  max-width: 400px;}.project h3 {  color: #c084fc;  margin-bottom: 10px;}.project .btn {  margin-top: 15px;}/* CONTACT */.contact a {  color: #c084fc;  text-decoration: none;}/* REVEAL */.reveal {  opacity: 0;  transform: translateY(35px);  transition: 0.8s;}.reveal.show {  opacity: 1;  transform: translateY(0);}footer {  background: #100d1c;  color: #9386a5;  text-align: center;  padding: 25px;}.top {  position: fixed;  right: 18px;  bottom: 18px;  background: #9b4dff;  color: white;  padding: 13px 17px;  border-radius: 50%;  text-decoration: none;  z-index: 99;}@media(max-width: 480px) {  nav {    justify-content: center;  }  section {    padding: 55px 14px;  }}</style></head><body><nav>  <div class="logo">    <span class="h-logo">H</span>    HARSH HUB.  </div>  <div>    <a href="#home">Home</a>    <a href="#about">About</a>    <a href="#projects">Projects</a>    <a href="#contact">Contact</a>  </div></nav><!-- HOME --><section class="hero" id="home">  <h1>WELCOME TO<br>    <span class="purple">HARSH HUB</span>  </h1>  <p id="typing"></p>  <a href="#about" class="btn">Explore More →</a></section><!-- ABOUT --><section id="about" class="reveal">  <h2>ABOUT ME</h2>  <div class="profile">    <h3>Hello! I'm <span class="purple">Harsh</span> 👋</h3>    <p>      I love technology, creativity, coding      and exploring new ideas.      Welcome to my world!    </p>    <h3>My Interests</h3>    <p>Technology • Coding • Creativity</p>    <h3>My Skills</h3>    <div class="skills">      <span class="skill">HTML</span>      <span class="skill">CSS</span>      <span class="skill">JavaScript</span>      <span class="skill">Creative Ideas</span>    </div>    <p>Always learning something new! 🚀</p>  </div></section><!-- PROJECTS --><section id="projects" class="reveal">  <h2>MY PROJECTS</h2>  <p>Welcome to my creative world!</p>  <div class="project">    <h3>Project 01</h3>    <p>My First Website</p>    <button class="btn"      onclick="showMessage('My First Website')">      View Project    </button>  </div>  <div class="project">    <h3>Project 02</h3>    <p>Haunted School 👻</p>    <button class="btn"      onclick="showMessage('Haunted School')">      View Project    </button>  </div>  <div class="project">    <h3>Project 03</h3>    <p>Coming Soon...</p>    <button class="btn"      onclick="showMessage('Coming Soon!')">      Explore    </button>  </div></section><!-- CONTACT --><section id="contact" class="reveal">  <h2>CONTACT ME</h2>  <div class="contact">    <h3>Let's Connect! 💜</h3>    <p>Thanks for visiting HARSH HUB.</p>    <p>Have a creative idea? Let's talk!</p>    <p style="margin-top:20px">      <a href="mailto:YOUR_EMAIL_HERE">        Email Me ✉️      </a>    </p>  </div></section><footer>  © 2026 HARSH HUB | Made with Creativity 💜</footer><a href="#home" class="top">↑</a><script>/* TYPING ANIMATION */const words = [  "Creativity. Technology. Innovation.",  "Dream Big. Build Bigger. 🚀",  "Welcome to My Creative World!"];let wordIndex = 0;let charIndex = 0;let deleting = false;function typeEffect() {  const element = document.getElementById("typing");  const current = words[wordIndex];  if (!deleting) {    element.textContent = current.substring(0, charIndex + 1);    charIndex++;    if (charIndex === current.length) {      deleting = true;      setTimeout(typeEffect, 1400);      return;    }  } else {    element.textContent = current.substring(0, charIndex - 1);    charIndex--;    if (charIndex === 0) {      deleting = false;      wordIndex = (wordIndex + 1) % words.length;    }  }  setTimeout(typeEffect, deleting ? 45 : 85);}typeEffect();/* PROJECT BUTTONS */function showMessage(name) {  alert("Welcome to " + name + "!");}/* SCROLL REVEAL */const observer = new IntersectionObserver((entries) => {  entries.forEach(entry => {    if (entry.isIntersecting) {      entry.target.classList.add("show");    }  });}, { threshold: 0.1 });document.querySelectorAll(".reveal").forEach(item => {  observer.observe(item);});</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARSH HUB | V4.0</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080610;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* PARTICLE BACKGROUND */
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  background: #7900ff;
+  filter: blur(160px);
+  opacity: .20;
+  top: 20%;
+  left: 20%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* CURSOR GLOW */
+#glow {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(153, 0, 255, .18), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background: rgba(10, 7, 20, .85);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #6320a0;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #c17aff;
+  text-shadow: 0 0 15px #a000ff;
+  animation: logoGlow 2s infinite alternate;
+}
+
+@keyframes logoGlow {
+  from { text-shadow: 0 0 5px #9000ff; }
+  to { text-shadow: 0 0 25px #d000ff; }
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #d18aff;
+}
+
+section {
+  padding: 90px 8%;
+  text-align: center;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.tag {
+  color: #c17aff;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 85px);
+  background: linear-gradient(90deg, #fff, #b65aff, #7600ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #c5bdd2;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+#typing {
+  color: #c77bff;
+  font-weight: bold;
+  min-height: 28px;
+  margin-top: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 27px;
+  margin-top: 28px;
+  color: white;
+  background: linear-gradient(120deg, #6900bb, #a000ff);
+  border: 1px solid #c77bff;
+  border-radius: 30px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 0 15px #7800bb55;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #ae00ff;
+}
+
+.heading {
+  font-size: 34px;
+  color: #d19aff;
+  margin-bottom: 30px;
+}
+
+.about {
+  max-width: 750px;
+  margin: auto;
+  color: #c9c2d3;
+  line-height: 1.9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: 30px auto 0;
+}
+
+.card {
+  padding: 28px 20px;
+  background: rgba(35, 19, 55, .48);
+  border: 1px solid rgba(184, 105, 255, .35);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  transition: .35s;
+  box-shadow: 0 8px 30px #0005;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #c77bff;
+  box-shadow: 0 0 25px #9000ff55;
+}
+
+.card h3 {
+  color: #d19aff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #c5bdd2;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #a69bb5;
+  border-top: 1px solid #482267;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 16px;
+  background: #8500d8;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 15px #a000ff;
+}
+
+@media(max-width:600px) {
+  nav {
+    padding: 15px 4%;
+  }
+  nav a {
+    margin-left: 9px;
+    font-size: 11px;
+  }
+  section {
+    padding: 70px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div id="glow"></div>
+
+<nav>
+  <div class="logo">H.</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+  <h1>HARSH HUB</h1>
+  <p>Creativity meets Technology.</p>
+  <div id="typing"></div>
+  <a href="#about" class="btn">Explore My World ↗</a>
+</section>
+
+<section id="about" class="reveal">
+  <h2 class="heading">About Me</h2>
+  <p class="about">
+    Hi, I'm Harsh. I love technology, creativity,
+    coding and exploring new ideas.
+    Welcome to my world!
+  </p>
+</section>
+
+<section id="skills" class="reveal">
+  <h2 class="heading">My Skills</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>HTML</h3>
+      <p>Building the structure of websites.</p>
+    </div>
+    <div class="card">
+      <h3>CSS</h3>
+      <p>Creating beautiful designs and effects.</p>
+    </div>
+    <div class="card">
+      <h3>JavaScript</h3>
+      <p>Adding interaction and functionality.</p>
+    </div>
+    <div class="card">
+      <h3>Creative Ideas</h3>
+      <p>Exploring new concepts and possibilities.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2 class="heading">My Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Haunted School</h3>
+      <p>A 2D adventure game made with HTML and JavaScript.</p>
+      <button class="btn" onclick="showProject('Haunted School')">
+        Explore
+      </button>
+    </div>
+    <div class="card">
+      <h3>HARSH HUB</h3>
+      <p>My personal website and creative digital space.</p>
+      <button class="btn" onclick="showProject('HARSH HUB')">
+        Explore
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2 class="heading">Keep Exploring</h2>
+  <p class="about">
+    Every idea starts somewhere. Keep learning,
+    keep creating and keep moving forward.
+  </p>
+  <a href="#home" class="btn">Back to Top ↑</a>
+</section>
+
+<footer>
+  © 2026 HARSH HUB | Created with creativity 💜
+  <p>Version 4.0 — Neon Future</p>
+</footer>
+
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  ↑
+</button>
+
+<script>
+// TYPING EFFECT
+const words = ["Creative Thinker", "Future Developer", "Tech Explorer"];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+  const current = words[wordIndex];
+  document.getElementById("typing").textContent =
+    current.substring(0, charIndex);
+
+  if (!deleting && charIndex < current.length) {
+    charIndex++;
+  } else if (deleting && charIndex > 0) {
+    charIndex--;
+  } else {
+    deleting = !deleting;
+    if (!deleting) {
+      wordIndex = (wordIndex + 1) % words.length;
+    }
+  }
+
+  setTimeout(typeEffect, deleting ? 50 : 100);
+}
+typeEffect();
+
+// PARTICLES
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+for (let i = 0; i < 65; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: Math.random() * 2 + 1,
+    speed: Math.random() * .5 + .15
+  });
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+    if (p.y < 0) p.y = canvas.height;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = "#bd73ff";
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#a000ff";
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// CURSOR GLOW
+const glow = document.getElementById("glow");
+
+document.addEventListener("pointermove", e => {
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// PROJECT BUTTONS
+function showProject(name) {
+  alert("Welcome to " + name + "!");
+}
+</script>
+
+</body>
+</html>
