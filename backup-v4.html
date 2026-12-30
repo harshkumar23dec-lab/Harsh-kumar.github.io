@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARSH HUB | V4.0</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080610;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* PARTICLE BACKGROUND */
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  background: #7900ff;
+  filter: blur(160px);
+  opacity: .20;
+  top: 20%;
+  left: 20%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* CURSOR GLOW */
+#glow {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(153, 0, 255, .18), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background: rgba(10, 7, 20, .85);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #6320a0;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #c17aff;
+  text-shadow: 0 0 15px #a000ff;
+  animation: logoGlow 2s infinite alternate;
+}
+
+@keyframes logoGlow {
+  from { text-shadow: 0 0 5px #9000ff; }
+  to { text-shadow: 0 0 25px #d000ff; }
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #d18aff;
+}
+
+section {
+  padding: 90px 8%;
+  text-align: center;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.tag {
+  color: #c17aff;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 85px);
+  background: linear-gradient(90deg, #fff, #b65aff, #7600ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #c5bdd2;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+#typing {
+  color: #c77bff;
+  font-weight: bold;
+  min-height: 28px;
+  margin-top: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 27px;
+  margin-top: 28px;
+  color: white;
+  background: linear-gradient(120deg, #6900bb, #a000ff);
+  border: 1px solid #c77bff;
+  border-radius: 30px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 0 15px #7800bb55;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #ae00ff;
+}
+
+.heading {
+  font-size: 34px;
+  color: #d19aff;
+  margin-bottom: 30px;
+}
+
+.about {
+  max-width: 750px;
+  margin: auto;
+  color: #c9c2d3;
+  line-height: 1.9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: 30px auto 0;
+}
+
+.card {
+  padding: 28px 20px;
+  background: rgba(35, 19, 55, .48);
+  border: 1px solid rgba(184, 105, 255, .35);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  transition: .35s;
+  box-shadow: 0 8px 30px #0005;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #c77bff;
+  box-shadow: 0 0 25px #9000ff55;
+}
+
+.card h3 {
+  color: #d19aff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #c5bdd2;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #a69bb5;
+  border-top: 1px solid #482267;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 16px;
+  background: #8500d8;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 15px #a000ff;
+}
+
+@media(max-width:600px) {
+  nav {
+    padding: 15px 4%;
+  }
+  nav a {
+    margin-left: 9px;
+    font-size: 11px;
+  }
+  section {
+    padding: 70px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div id="glow"></div>
+
+<nav>
+  <div class="logo">H.</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+  <h1>HARSH HUB</h1>
+  <p>Creativity meets Technology.</p>
+  <div id="typing"></div>
+  <a href="#about" class="btn">Explore My World ↗</a>
+</section>
+
+<section id="about" class="reveal">
+  <h2 class="heading">About Me</h2>
+  <p class="about">
+    Hi, I'm Harsh. I love technology, creativity,
+    coding and exploring new ideas.
+    Welcome to my world!
+  </p>
+</section>
+
+<section id="skills" class="reveal">
+  <h2 class="heading">My Skills</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>HTML</h3>
+      <p>Building the structure of websites.</p>
+    </div>
+    <div class="card">
+      <h3>CSS</h3>
+      <p>Creating beautiful designs and effects.</p>
+    </div>
+    <div class="card">
+      <h3>JavaScript</h3>
+      <p>Adding interaction and functionality.</p>
+    </div>
+    <div class="card">
+      <h3>Creative Ideas</h3>
+      <p>Exploring new concepts and possibilities.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2 class="heading">My Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Haunted School</h3>
+      <p>A 2D adventure game made with HTML and JavaScript.</p>
+      <button class="btn" onclick="showProject('Haunted School')">
+        Explore
+      </button>
+    </div>
+    <div class="card">
+      <h3>HARSH HUB</h3>
+      <p>My personal website and creative digital space.</p>
+      <button class="btn" onclick="showProject('HARSH HUB')">
+        Explore
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2 class="heading">Keep Exploring</h2>
+  <p class="about">
+    Every idea starts somewhere. Keep learning,
+    keep creating and keep moving forward.
+  </p>
+  <a href="#home" class="btn">Back to Top ↑</a>
+</section>
+
+<footer>
+  © 2026 HARSH HUB | Created with creativity 💜
+  <p>Version 4.0 — Neon Future</p>
+</footer>
+
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  ↑
+</button>
+
+<script>
+// TYPING EFFECT
+const words = ["Creative Thinker", "Future Developer", "Tech Explorer"];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+  const current = words[wordIndex];
+  document.getElementById("typing").textContent =
+    current.substring(0, charIndex);
+
+  if (!deleting && charIndex < current.length) {
+    charIndex++;
+  } else if (deleting && charIndex > 0) {
+    charIndex--;
+  } else {
+    deleting = !deleting;
+    if (!deleting) {
+      wordIndex = (wordIndex + 1) % words.length;
+    }
+  }
+
+  setTimeout(typeEffect, deleting ? 50 : 100);
+}
+typeEffect();
+
+// PARTICLES
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+for (let i = 0; i < 65; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: Math.random() * 2 + 1,
+    speed: Math.random() * .5 + .15
+  });
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+    if (p.y < 0) p.y = canvas.height;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = "#bd73ff";
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#a000ff";
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// CURSOR GLOW
+const glow = document.getElementById("glow");
+
+document.addEventListener("pointermove", e => {
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// PROJECT BUTTONS
+function showProject(name) {
+  alert("Welcome to " + name + "!");
+}
+</script>
+
+</body>
+</html>
