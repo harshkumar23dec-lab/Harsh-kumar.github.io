@@ -4,52 +4,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HARSH HUB | V5.0</title>
+<title>HARSH HUB | V5.1</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{background:#080711;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
-#loader{position:fixed;inset:0;background:#080711;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s}
+
+:root{
+--bg:#080711;
+--card:#171226;
+--text:#ffffff;
+--muted:#aaa;
+--accent:#bd70ff;
+--border:#a14aff44;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+overflow-x:hidden;
+transition:.4s;
+}
+
+body.light{
+--bg:#f1eaff;
+--card:#ffffff;
+--text:#211333;
+--muted:#665777;
+--accent:#8425d9;
+--border:#8425d955;
+}
+
+#loader{
+position:fixed;
+inset:0;
+background:#080711;
+z-index:9999;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+transition:.7s;
+}
+
 #loader.hide{opacity:0;visibility:hidden}
-.loader-logo{font-size:65px;font-weight:900;color:#b46aff;text-shadow:0 0 25px #9b35ff;animation:pulse 1s infinite alternate}
-.loading-line{width:180px;height:4px;background:#292039;margin-top:25px;border-radius:10px;overflow:hidden}
-.loading-line:after{content:"";display:block;width:45%;height:100%;background:#bd65ff;animation:load 1s infinite}
-@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
-@keyframes pulse{to{transform:scale(1.12);text-shadow:0 0 40px #a020ff}}
-#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-#glow{position:fixed;width:280px;height:280px;border-radius:50%;background:#8c27ff22;filter:blur(65px);pointer-events:none;z-index:-1;transform:translate(-50%,-50%)}
-nav{position:sticky;top:0;background:#0b0919dd;backdrop-filter:blur(15px);padding:17px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #9c4dff33;z-index:10}
-.logo{font-size:25px;font-weight:bold;color:#c17aff;text-shadow:0 0 12px #a020ff}
-nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
-nav a:hover{color:#c17aff}
-section{padding:85px 8%;text-align:center}
-.hero{min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tag{color:#bd7aff;letter-spacing:4px;font-size:12px;margin-bottom:20px}
-h1{font-size:clamp(45px,10vw,90px);letter-spacing:4px;background:linear-gradient(90deg,#fff,#bd70ff,#7b35ff);background-clip:text;color:transparent;text-shadow:0 0 30px #8e35ff33}
-.typing{font-size:20px;color:#c18aff;margin:20px 0}
-.hero p{color:#aaa;max-width:550px;line-height:1.8}
-.btn{display:inline-block;margin:25px 8px;padding:13px 25px;border:1px solid #a94cff;border-radius:30px;color:white;text-decoration:none;background:#8d35ff22;transition:.3s}
-.btn:hover{background:#a43dff;box-shadow:0 0 25px #a43dff;transform:translateY(-4px)}
-h2{font-size:32px;margin-bottom:35px;color:#d5aaff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;max-width:950px;margin:auto}
-.card{padding:28px 20px;background:#171226aa;border:1px solid #a14aff44;border-radius:18px;backdrop-filter:blur(12px);transition:.35s}
-.card:hover{transform:translateY(-9px);border-color:#bd72ff;box-shadow:0 0 25px #922aff33}
-.card h3{color:#c68aff;margin-bottom:12px}
-.card p{color:#aaa;line-height:1.6;font-size:14px}
-.icon{font-size:30px;margin-bottom:15px}
-footer{padding:30px;text-align:center;color:#888;border-top:1px solid #a14aff33}
-.reveal{opacity:0;transform:translateY(25px);transition:1s}
-.reveal.show{opacity:1;transform:translateY(0)}
-#top{position:fixed;bottom:20px;right:20px;border:0;border-radius:50%;background:#983bff;color:white;padding:13px;cursor:pointer;box-shadow:0 0 18px #983bff}
-@media(max-width:600px){nav{padding:15px 4%}nav a{margin-left:9px;font-size:12px}section{padding:65px 6%}.hero{min-height:75vh}}
+
+.loader-logo{
+font-size:65px;
+font-weight:bold;
+color:#bd70ff;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+to{transform:scale(1.15);text-shadow:0 0 35px #a020ff}
+}
+
+#particles{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+z-index:-2;
+pointer-events:none;
+}
+
+#glow{
+position:fixed;
+width:260px;
+height:260px;
+border-radius:50%;
+background:#8c27ff22;
+filter:blur(65px);
+pointer-events:none;
+z-index:-1;
+}
+
+nav{
+position:sticky;
+top:0;
+background:var(--card);
+padding:17px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--border);
+z-index:10;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:var(--accent);
+}
+
+.nav-links a{
+color:var(--text);
+text-decoration:none;
+margin-left:15px;
+font-size:13px;
+}
+
+.nav-links a:hover{color:var(--accent)}
+
+.theme-btn{
+background:var(--accent);
+border:none;
+color:white;
+padding:9px 13px;
+border-radius:20px;
+cursor:pointer;
+margin-left:12px;
+}
+
+section{
+padding:75px 7%;
+text-align:center;
+}
+
+.hero{
+min-height:75vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.tag{
+color:var(--accent);
+letter-spacing:4px;
+font-size:12px;
+margin-bottom:20px;
+}
+
+h1{
+font-size:clamp(45px,10vw,85px);
+background:linear-gradient(90deg,#fff,#bd70ff,#7b35ff);
+background-clip:text;
+color:transparent;
+}
+
+.typing{
+font-size:20px;
+color:var(--accent);
+margin:18px;
+}
+
+p{
+color:var(--muted);
+line-height:1.7;
+}
+
+.btn{
+display:inline-block;
+margin:20px 7px;
+padding:12px 23px;
+border:1px solid var(--accent);
+border-radius:25px;
+color:var(--text);
+text-decoration:none;
+background:var(--border);
+transition:.3s;
+cursor:pointer;
+}
+
+.btn:hover{
+background:var(--accent);
+transform:translateY(-4px);
+box-shadow:0 0 20px var(--accent);
+color:white;
+}
+
+h2{
+color:var(--accent);
+font-size:30px;
+margin-bottom:30px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+max-width:950px;
+margin:auto;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:17px;
+padding:27px 20px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 22px var(--border);
+}
+
+.card h3{
+color:var(--accent);
+margin:12px 0;
+}
+
+.icon{
+font-size:32px;
+}
+
+.clock-box{
+max-width:450px;
+margin:auto;
+padding:30px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:20px;
+box-shadow:0 0 25px var(--border);
+}
+
+#clock{
+font-size:clamp(35px,8vw,55px);
+color:var(--accent);
+font-weight:bold;
+letter-spacing:3px;
+}
+
+#date{
+margin-top:12px;
+}
+
+.lab-box{
+max-width:650px;
+margin:auto;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:20px;
+padding:30px;
+}
+
+#lab-message{
+margin-top:20px;
+color:var(--accent);
+font-weight:bold;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(25px);
+transition:1s;
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+footer{
+padding:30px;
+text-align:center;
+border-top:1px solid var(--border);
+color:var(--muted);
+}
+
+#top{
+position:fixed;
+bottom:20px;
+right:20px;
+background:var(--accent);
+color:white;
+border:0;
+border-radius:50%;
+padding:14px;
+cursor:pointer;
+}
+
+@media(max-width:600px){
+nav{padding:13px 3%;flex-wrap:wrap;gap:12px}
+.nav-links a{margin-left:8px;font-size:11px}
+.theme-btn{margin-left:5px;padding:7px}
+section{padding:60px 5%}
+}
 </style>
 </head>
+
 <body>
 
 <div id="loader">
 <div class="loader-logo">H</div>
-<p style="color:#c18aff;margin-top:12px;letter-spacing:3px">HARSH HUB</p>
-<div class="loading-line"></div>
-<p style="color:#777;margin-top:12px;font-size:12px">INITIALIZING FUTUREVERSE...</p>
+<p style="color:#bd70ff;margin-top:12px">HARSH HUB</p>
+<p style="color:#888;font-size:12px;margin-top:12px">LOADING COMMAND CENTER...</p>
 </div>
 
 <canvas id="particles"></canvas>
@@ -57,11 +299,14 @@ footer{padding:30px;text-align:center;color:#888;border-top:1px solid #a14aff33}
 
 <nav>
 <div class="logo">H.</div>
-<div>
+
+<div class="nav-links">
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#skills">Skills</a>
 <a href="#projects">Projects</a>
+<a href="#lab">Lab</a>
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
 </div>
 </nav>
 
@@ -69,9 +314,22 @@ footer{padding:30px;text-align:center;color:#888;border-top:1px solid #a14aff33}
 <div class="tag">WELCOME TO THE FUTURE</div>
 <h1>HARSH HUB</h1>
 <div class="typing" id="typing">Creative Thinker</div>
-<p>A digital universe of technology, creativity, experiments and futuristic ideas. Explore my world!</p>
+<p>A digital universe of technology, creativity and futuristic ideas.</p>
 <a class="btn" href="#projects">Explore Projects ↗</a>
-<a class="btn" href="#about">Discover More</a>
+<a class="btn" href="#clock-section">Open Dashboard</a>
+</section>
+
+<section id="clock-section" class="reveal">
+<h2>Digital Command Center</h2>
+
+<div class="clock-box">
+<div class="icon">🕒</div>
+<div id="clock">00:00:00</div>
+<p id="date">Loading date...</p>
+<p style="margin-top:18px;color:var(--accent)">
+SYSTEM STATUS: ONLINE
+</p>
+</div>
 </section>
 
 <section id="about" class="reveal">
@@ -85,8 +343,8 @@ footer{padding:30px;text-align:center;color:#888;border-top:1px solid #a14aff33}
 <section id="skills" class="reveal">
 <h2>My Skills</h2>
 <div class="cards">
-<div class="card"><div class="icon">💻</div><h3>HTML</h3><p>Building digital experiences.</p></div>
-<div class="card"><div class="icon">🎨</div><h3>CSS</h3><p>Designing futuristic interfaces.</p></div>
+<div class="card"><div class="icon">💻</div><h3>HTML</h3><p>Building websites.</p></div>
+<div class="card"><div class="icon">🎨</div><h3>CSS</h3><p>Creating beautiful designs.</p></div>
 <div class="card"><div class="icon">⚡</div><h3>JavaScript</h3><p>Making websites interactive.</p></div>
 <div class="card"><div class="icon">💡</div><h3>Creative Ideas</h3><p>Imagining something new.</p></div>
 </div>
@@ -95,55 +353,182 @@ footer{padding:30px;text-align:center;color:#888;border-top:1px solid #a14aff33}
 <section id="projects" class="reveal">
 <h2>Project Universe</h2>
 <div class="cards">
-<div class="card"><div class="icon">👻</div><h3>Haunted School</h3><p>A 2D adventure game built with HTML, CSS and JavaScript.</p><a class="btn" href="#projects" onclick="alert('Haunted School project preview coming soon!')">Explore</a></div>
-<div class="card"><div class="icon">🚀</div><h3>HARSH HUB</h3><p>My personal futuristic digital universe.</p><a class="btn" href="#home">Explore</a></div>
-<div class="card"><div class="icon">🧪</div><h3>Hidden Lab</h3><p>Experiments and creative projects coming soon.</p><a class="btn" href="#projects" onclick="alert('Hidden Lab is under development!')">Explore</a></div>
+<div class="card">
+<div class="icon">👻</div>
+<h3>Haunted School</h3>
+<p>A 2D adventure game built with HTML, CSS and JavaScript.</p>
+<button class="btn" onclick="alert('Haunted School preview coming soon!')">Explore</button>
+</div>
+
+<div class="card">
+<div class="icon">🚀</div>
+<h3>HARSH HUB</h3>
+<p>My personal futuristic digital universe.</p>
+<a class="btn" href="#home">Explore</a>
+</div>
 </div>
 </section>
 
-<footer>© 2026 HARSH HUB | V5.0 NEXT GENERATION UI 💜</footer>
+<section id="lab" class="reveal">
+<h2>🧪 Hidden Lab</h2>
+
+<div class="lab-box">
+<div class="icon">⚡</div>
+<h3 style="color:var(--accent);margin:15px">Experimental Zone</h3>
+<p>Welcome to the secret lab! Try the button below to activate an experiment.</p>
+
+<button class="btn" onclick="runExperiment()">Activate Experiment</button>
+
+<div id="lab-message">SYSTEM WAITING...</div>
+</div>
+</section>
+
+<footer>
+© 2026 HARSH HUB | V5.1 DIGITAL COMMAND CENTER 💜
+</footer>
+
 <button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
+
+// LOADING SCREEN
 window.addEventListener("load",()=>{
-setTimeout(()=>document.getElementById("loader").classList.add("hide"),1500);
+setTimeout(()=>{
+document.getElementById("loader").classList.add("hide");
+},1300);
 });
-const canvas=document.getElementById("particles");
-const ctx=canvas.getContext("2d");
-let particles=[];
-function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
-resize();window.addEventListener("resize",resize);
-for(let i=0;i<65;i++)particles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+1,s:Math.random()*.6+.2});
-function animate(){
-ctx.clearRect(0,0,canvas.width,canvas.height);
-particles.forEach(p=>{
-ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-ctx.fillStyle="#b76aff";ctx.fill();
-p.y-=p.s;if(p.y<0){p.y=innerHeight;p.x=Math.random()*innerWidth}
+
+// DIGITAL CLOCK
+function updateClock(){
+const now=new Date();
+
+document.getElementById("clock").textContent=
+now.toLocaleTimeString("en-IN");
+
+document.getElementById("date").textContent=
+now.toLocaleDateString("en-IN",{
+weekday:"long",
+year:"numeric",
+month:"long",
+day:"numeric"
 });
-requestAnimationFrame(animate);
 }
-animate();
-document.addEventListener("pointermove",e=>{
-const glow=document.getElementById("glow");
-glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";
-});
-const words=["Creative Thinker","Future Developer","Tech Explorer","Idea Builder"];
+
+updateClock();
+setInterval(updateClock,1000);
+
+// THEME SWITCHER
+function toggleTheme(){
+document.body.classList.toggle("light");
+
+const light=document.body.classList.contains("light");
+
+document.getElementById("themeBtn").textContent=
+light?"☀️":"🌙";
+}
+
+// HIDDEN LAB
+function runExperiment(){
+const messages=[
+"⚡ Experiment activated!",
+"🧪 System analysis complete!",
+"🚀 Futureverse initialized!",
+"💜 Welcome to the Hidden Lab!"
+];
+
+const random=Math.floor(Math.random()*messages.length);
+
+document.getElementById("lab-message").textContent=
+messages[random];
+}
+
+// TYPING EFFECT
+const words=[
+"Creative Thinker",
+"Future Developer",
+"Tech Explorer",
+"Idea Builder"
+];
+
 let wi=0,ci=0,del=false;
+
 function type(){
-let el=document.getElementById("typing"),word=words[wi];
-el.textContent=word.substring(0,ci);
+let word=words[wi];
+document.getElementById("typing").textContent=
+word.substring(0,ci);
+
 if(!del&&ci<word.length)ci++;
 else if(del&&ci>0)ci--;
 else if(!del)del=true;
-else{del=false;wi=(wi+1)%words.length}
+else{
+del=false;
+wi=(wi+1)%words.length;
+}
+
 setTimeout(type,del?55:100);
 }
 type();
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")});
+
+// PARTICLES
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+for(let i=0;i<60;i++){
+particles.push({
+x:Math.random()*innerWidth,
+y:Math.random()*innerHeight,
+r:Math.random()*2+1,
+s:Math.random()*.6+.2
 });
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="#b76aff";
+ctx.fill();
+
+p.y-=p.s;
+
+if(p.y<0){
+p.y=innerHeight;
+p.x=Math.random()*innerWidth;
+}
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+
+// CURSOR GLOW
+document.addEventListener("pointermove",e=>{
+const glow=document.getElementById("glow");
+glow.style.left=e.clientX+"px";
+glow.style.top=e.clientY+"px";
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting)e.target.classList.add("show");
+});
+});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+observer.observe(el);
+});
+
 </script>
 </body>
 </html>
